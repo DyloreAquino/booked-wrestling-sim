@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://dw1kdltkfxduw"]
+
+[ext_resource type="Script" uid="uid://iwf2yad8bvii" path="res://Wrestler/wrestler.gd" id="1_2cvs1"]
+[ext_resource type="Texture2D" uid="uid://uylkwveemupp" path="res://icon.svg" id="1_74vbr"]
+[ext_resource type="Script" uid="uid://dprmlmneyw58u" path="res://Misc/state_machine.gd" id="3_q4fyt"]
+[ext_resource type="Script" uid="uid://b2xxgf3pl4ogs" path="res://Misc/state.gd" id="4_q4fyt"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4h08q"]
+
+[node name="Wrestler" type="CharacterBody2D" unique_id=2142385865]
+script = ExtResource("1_2cvs1")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1113548545]
+scale = Vector2(0.15625, 0.234375)
+texture = ExtResource("1_74vbr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=335566345]
+shape = SubResource("CapsuleShape2D_4h08q")
+
+[node name="StateMachine" type="Node" parent="." unique_id=646825357]
+script = ExtResource("3_q4fyt")
+
+[node name="State" type="Node" parent="StateMachine" unique_id=105932364]
+script = ExtResource("4_q4fyt")
