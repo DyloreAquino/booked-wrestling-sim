@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://cub74nog8in1i"]
+
+[ext_resource type="Script" uid="uid://o24srj18ck2g" path="res://Misc/match_manager.gd" id="1_7nlay"]
+[ext_resource type="Script" uid="uid://bqbmx6v8fwgdx" path="res://match_context.gd" id="2_0n3n2"]
+[ext_resource type="PackedScene" uid="uid://dw1kdltkfxduw" path="res://Wrestler/wrestler.tscn" id="3_0n3n2"]
+[ext_resource type="Texture2D" uid="uid://uylkwveemupp" path="res://icon.svg" id="4_pk37v"]
+
+[node name="Arena" type="Node2D" unique_id=1041193236]
+y_sort_enabled = true
+
+[node name="MatchManager" type="Node" parent="." unique_id=1690962645]
+script = ExtResource("1_7nlay")
+
+[node name="MatchContext" type="Node" parent="MatchManager" unique_id=811035404]
+script = ExtResource("2_0n3n2")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1749949014]
+modulate = Color(0.30123785, 0.1775643, 0.010725601, 1)
+z_index = -1
+position = Vector2(0, 157)
+scale = Vector2(7, 2.09375)
+texture = ExtResource("4_pk37v")
+
+[node name="Wrestler" parent="." unique_id=2142385865 instance=ExtResource("3_0n3n2")]
+position = Vector2(-333, -36)
+
+[node name="Wrestler2" parent="." unique_id=474445760 instance=ExtResource("3_0n3n2")]
+position = Vector2(250, 29)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1996918083]

@@ -2,23 +2,173 @@
 
 [ext_resource type="Script" uid="uid://iwf2yad8bvii" path="res://Wrestler/wrestler.gd" id="1_2cvs1"]
 [ext_resource type="Texture2D" uid="uid://uylkwveemupp" path="res://icon.svg" id="1_74vbr"]
+[ext_resource type="Script" uid="uid://dtq06ywn5lirm" path="res://Wrestler/wrestler_stats.gd" id="2_hm0bx"]
+[ext_resource type="Script" uid="uid://bh23u1336wdbf" path="res://Wrestler/Actions/strike_data.gd" id="3_7g452"]
 [ext_resource type="Script" uid="uid://dprmlmneyw58u" path="res://Misc/state_machine.gd" id="3_q4fyt"]
-[ext_resource type="Script" uid="uid://b2xxgf3pl4ogs" path="res://Misc/state.gd" id="4_q4fyt"]
+[ext_resource type="Script" uid="uid://btirlk3rmm74s" path="res://Wrestler/States/neutral_state.gd" id="4_yrnkp"]
+[ext_resource type="Script" uid="uid://chtrsuhuohnv" path="res://Wrestler/States/moving_state.gd" id="5_hm0bx"]
+[ext_resource type="Script" uid="uid://c8dhatg8nqtjj" path="res://Wrestler/wrestler_brain.gd" id="7_qix57"]
+[ext_resource type="Script" uid="uid://ftmgty8w643d" path="res://Wrestler/Components/movement_component.gd" id="8_okrjq"]
+[ext_resource type="Script" uid="uid://bxa12phes5wni" path="res://Wrestler/States/striking_state.gd" id="8_sue33"]
+[ext_resource type="Script" uid="uid://qc5estc6epgc" path="res://Wrestler/Components/health_component.gd" id="9_oik74"]
+[ext_resource type="Script" uid="uid://b6hylmw4rwcnt" path="res://Wrestler/Components/stamina_component.gd" id="10_xjtxe"]
+[ext_resource type="Script" uid="uid://pj30vir38car" path="res://Wrestler/Components/hurtbox.gd" id="11_xko01"]
+[ext_resource type="Script" uid="uid://d3b7nph4l6r6m" path="res://Wrestler/Components/hitbox.gd" id="12_encda"]
+[ext_resource type="Script" uid="uid://5ralxij7c1c0" path="res://Wrestler/Components/animation_component.gd" id="13_encda"]
+[ext_resource type="Script" uid="uid://cbix6djllb0q1" path="res://Wrestler/wrestler_raycast.gd" id="14_4ixg6"]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4h08q"]
+[sub_resource type="Resource" id="Resource_7g452"]
+script = ExtResource("3_7g452")
+metadata/_custom_type_script = "uid://bh23u1336wdbf"
 
-[node name="Wrestler" type="CharacterBody2D" unique_id=2142385865]
+[sub_resource type="Resource" id="Resource_sue33"]
+script = ExtResource("2_hm0bx")
+theatrics = 0.0
+strikes = Array[ExtResource("3_7g452")]([SubResource("Resource_7g452")])
+metadata/_custom_type_script = "uid://dtq06ywn5lirm"
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4ixg6"]
+radius = 48.0
+height = 192.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_7g452"]
+radius = 96.0
+height = 240.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_encda"]
+radius = 50.0
+
+[sub_resource type="Animation" id="Animation_sue33"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_4rck4"]
+resource_name = "jab"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.06666667, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(8, -8), Vector2(0, 0)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("StateMachine/Striking")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"activate_hitbox"
+}, {
+"args": [],
+"method": &"deactivate_hitbox"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_uhtwl"]
+_data = {
+&"RESET": SubResource("Animation_sue33"),
+&"jab": SubResource("Animation_4rck4")
+}
+
+[node name="Wrestler" type="CharacterBody2D" unique_id=2142385865 groups=["wrestlers"]]
+collision_layer = 2
+collision_mask = 3
 script = ExtResource("1_2cvs1")
+stats = SubResource("Resource_sue33")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1113548545]
-scale = Vector2(0.15625, 0.234375)
+scale = Vector2(1.5, 2)
 texture = ExtResource("1_74vbr")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=335566345]
-shape = SubResource("CapsuleShape2D_4h08q")
+position = Vector2(0, 104)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_4ixg6")
 
 [node name="StateMachine" type="Node" parent="." unique_id=646825357]
 script = ExtResource("3_q4fyt")
 
-[node name="State" type="Node" parent="StateMachine" unique_id=105932364]
-script = ExtResource("4_q4fyt")
+[node name="Neutral" type="Node" parent="StateMachine" unique_id=105932364]
+script = ExtResource("4_yrnkp")
+max_time = 0.2
+
+[node name="Moving" type="Node" parent="StateMachine" unique_id=1211809372]
+script = ExtResource("5_hm0bx")
+max_time = 2.0
+metadata/_custom_type_script = "uid://b2xxgf3pl4ogs"
+
+[node name="Striking" type="Node" parent="StateMachine" unique_id=1111475921]
+script = ExtResource("8_sue33")
+
+[node name="WrestlerBrain" type="Node" parent="." unique_id=532470875]
+script = ExtResource("7_qix57")
+
+[node name="MovementComponent" type="Node" parent="." unique_id=1572781108]
+script = ExtResource("8_okrjq")
+
+[node name="HealthComponent" type="Node" parent="." unique_id=67297944]
+script = ExtResource("9_oik74")
+
+[node name="StaminaComponent" type="Node" parent="." unique_id=1945979615]
+script = ExtResource("10_xjtxe")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=1592101072]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("11_xko01")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1634003609]
+shape = SubResource("CapsuleShape2D_7g452")
+debug_color = Color(0.98878723, 0, 0.3032976, 0.41960785)
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=1096701861]
+position = Vector2(152, 0)
+collision_layer = 8
+collision_mask = 4
+script = ExtResource("12_encda")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=144247081]
+shape = SubResource("CircleShape2D_encda")
+debug_color = Color(0.6877759, 0.49923056, 3.85046e-07, 0.41960785)
+
+[node name="AnimationComponent" type="AnimationPlayer" parent="." unique_id=1043712001]
+libraries/ = SubResource("AnimationLibrary_uhtwl")
+script = ExtResource("13_encda")
+
+[node name="FrontRaycast" type="RayCast2D" parent="." unique_id=1402805185]
+position = Vector2(112, -56)
+target_position = Vector2(0, 100)
+collision_mask = 5
+hit_from_inside = true
+collide_with_areas = true
+script = ExtResource("14_4ixg6")
+
+[node name="BackRaycast" type="RayCast2D" parent="." unique_id=211474444]
+position = Vector2(-112, -56)
+target_position = Vector2(0, 100)
+collision_mask = 5
+hit_from_inside = true
+collide_with_areas = true
+script = ExtResource("14_4ixg6")

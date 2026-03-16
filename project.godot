@@ -11,8 +11,22 @@ config_version=5
 [application]
 
 config/name="BookedWrestlingSim"
+run/main_scene="uid://cub74nog8in1i"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+
+[layer_names]
+
+2d_physics/layer_1="world"
+2d_physics/layer_2="wrestler_body"
+2d_physics/layer_3="hurtbox"
+2d_physics/layer_4="hitbox"
+2d_physics/layer_5="ring_boundary"
 
 [physics]
 
